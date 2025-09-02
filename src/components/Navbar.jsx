@@ -1,5 +1,6 @@
 import logo from "../assets/images/logo.svg";
-import { pageLinks, socialLinks } from "../data";
+import { socialLinks } from "../data";
+import PageLinks from "./PageLinks.jsx";
 function Navbar() {
   return (
     <nav className="navbar">
@@ -11,16 +12,7 @@ function Navbar() {
           </button>
         </div>
 
-        <ul className="nav-links" id="nav-links">
-          {pageLinks.map((link) => (
-            <li key={link.id}>
-              <a href={link.href} className="nav-link">
-                {" "}
-                {link.text}{" "}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <PageLinks parentClass="nav-links" itemClass="nav-link" />
 
         <ul className="nav-icons">
           {socialLinks.map((item) => (

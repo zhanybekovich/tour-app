@@ -1,16 +1,10 @@
-import { pageLinks, socialLinks } from "../data";
+import { socialLinks } from "../data";
+import PageLinks from "./PageLinks.jsx";
 function Footer() {
   return (
     <footer className="section footer">
-      <ul className="footer-links">
-        {pageLinks.map((link) => (
-          <li key={link.id}>
-            <a href={link.href} className="footer-link">
-              {link.text}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <PageLinks parentClass="footer-links" itemClass="footer-icon" />
+
       <ul className="footer-icons">
         {socialLinks.map((item) => (
           <li key={item.id}>
