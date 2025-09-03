@@ -1,5 +1,6 @@
 import Title from "./Title.jsx";
 import { tours } from "../data.js";
+import Tour from "./Tour.jsx";
 
 function Tours() {
   return (
@@ -8,28 +9,7 @@ function Tours() {
 
       <div className="section-center featured-center">
         {tours.map((tour) => (
-          <article key={tour.id} className="tour-card">
-            <div className="tour-img-container">
-              <img src={tour.image} className="tour-img" alt="" />
-              <p className="tour-date">{tour.date}</p>
-            </div>
-            <div className="tour-info">
-              <div className="tour-title">
-                <h4>{tour.title}</h4>
-              </div>
-              <p>{tour.info}</p>
-              <div className="tour-footer">
-                <p>
-                  <span>
-                    <i className="fas fa-map"></i>
-                  </span>{" "}
-                  china
-                </p>
-                <p>{tour.duration} days</p>
-                <p>from ${tour.cost}</p>
-              </div>
-            </div>
-          </article>
+          <Tour tour={tour} key={tour.id} />
         ))}
       </div>
     </section>

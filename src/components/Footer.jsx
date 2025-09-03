@@ -1,5 +1,6 @@
 import { socialLinks } from "../data";
 import PageLinks from "./PageLinks.jsx";
+import SocialLink from "./SocialLink.jsx";
 function Footer() {
   return (
     <footer className="section footer">
@@ -7,16 +8,7 @@ function Footer() {
 
       <ul className="footer-icons">
         {socialLinks.map((item) => (
-          <li key={item.id}>
-            <a
-              href={item.href}
-              target="_blank"
-              rel="noreferrer"
-              className="footer-icon"
-            >
-              <i className={item.icon}></i>
-            </a>
-          </li>
+          <SocialLink key={item.id} {...item} itemClass="footer-icon" />
         ))}
       </ul>
       <p className="copyright">
